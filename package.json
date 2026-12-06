@@ -1,0 +1,24 @@
+{
+  "name": "healthmate",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^8.1.1",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@ionic/core": "^9.0.13",
+    "ionicons": "^8.1.1",
+    "jeep-sqlite": "^2.8.0",
+    "sql.js": "1.11.0"
+  }
+}
