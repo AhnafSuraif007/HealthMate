@@ -1,3 +1,4 @@
+
 import './style.css';
 import '@ionic/core/css/ionic.bundle.css';
 
@@ -54,17 +55,24 @@ function $(id) {
 }
 
 
-// Store daily goals
-let goals = {
-  daily_water_goal: 2000,
-  daily_steps_goal: 8000
+// ========================================
+// FR18 - CENTRALISED APPLICATION STATE
+// ========================================
+
+const appState = {
+
+  goals: {
+    daily_water_goal: 2000,
+    daily_steps_goal: 8000
+  },
+
+  currentPage: 'home',
+
+  currentView: 'week',
+
+  editingDate: null
+
 };
-
-
-// Store current application details
-let currentPage = 'home';
-let currentView = 'week';
-let editingDate = null;
 
 
 // Add zero before single digit numbers
@@ -75,6 +83,32 @@ function pad(value) {
   }
 
   return String(value);
+
+}
+
+
+// ========================================
+// FR19 - STRICT CALENDAR DATE VALIDATION
+// ========================================
+
+function isValidDate(value) {
+
+  if (!value || typeof value !== 'string') {
+    return false;
+  }
+
+  // Check YYYY-MM-DD format
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  // Check whether the date is a real calendar date
+  const date = new Date(value);
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
 
 }
 
@@ -349,7 +383,7 @@ function renderApp() {
 // Change between application pages
 function navigate(page) {
 
-  currentPage = page;
+  appState.currentPage = page;
 
   $('homePage').hidden = page !== 'home';
 
@@ -425,12 +459,12 @@ async function refreshDaily() {
   // Update progress bars
   const stepsPercentage = percent(
     steps,
-    goals.daily_steps_goal
+    appState.goals.daily_steps_goal
   );
 
   const waterPercentage = percent(
     water,
-    goals.daily_water_goal
+    appState.goals.daily_water_goal
   );
 
   $('stepsProgress').style.width = stepsPercentage + '%';
@@ -441,15 +475,15 @@ async function refreshDaily() {
   // Display goal information
   $('stepsGoalText').textContent =
     stepsPercentage + '% of ' +
-    number(goals.daily_steps_goal) + ' steps goal';
+    number(appState.goals.daily_steps_goal) + ' steps goal';
 
   $('waterGoalText').textContent =
     waterPercentage + '% of ' +
-    number(goals.daily_water_goal) + ' ml goal';
+    number(appState.goals.daily_water_goal) + ' ml goal';
 
 
   // Check daily goals
-  if (steps >= goals.daily_steps_goal) {
+  if (steps >= appState.goals.daily_steps_goal) {
     $('stepsAchievement').textContent =
       'Daily steps goal achieved!';
   } else {
@@ -458,7 +492,7 @@ async function refreshDaily() {
   }
 
 
-  if (water >= goals.daily_water_goal) {
+  if (water >= appState.goals.daily_water_goal) {
     $('waterAchievement').textContent =
       ' Daily water goal achieved!';
   } else {
@@ -618,7 +652,7 @@ async function refreshSummary() {
 
 
   // Check selected summary type
-  if (currentView === 'week') {
+  if (appState.currentView === 'week') {
 
     const dates = weekRange(selected);
 
@@ -668,11 +702,13 @@ async function refreshSummary() {
 // Load daily goals from database
 async function loadGoals() {
 
-  goals = await getGoals();
+  appState.goals = await getGoals();
 
-  $('waterGoalInput').value = goals.daily_water_goal;
+  $('waterGoalInput').value =
+    appState.goals.daily_water_goal;
 
-  $('stepsGoalInput').value = goals.daily_steps_goal;
+  $('stepsGoalInput').value =
+    appState.goals.daily_steps_goal;
 
 }
 
@@ -680,7 +716,7 @@ async function loadGoals() {
 // Edit an existing health record
 function editRecord(record) {
 
-  editingDate = record.date;
+  appState.editingDate = record.date;
 
   $('addRecordDate').value = record.date;
 
@@ -707,7 +743,7 @@ function editRecord(record) {
 // Reset the health record form
 function resetRecordForm() {
 
-  editingDate = null;
+  appState.editingDate = null;
 
   $('recordForm').reset();
 
@@ -737,7 +773,7 @@ async function deleteHistoryRecord(date) {
 
     await deleteRecord(date);
 
-    if (editingDate === date) {
+    if (appState.editingDate === date) {
       resetRecordForm();
     }
 
@@ -783,7 +819,7 @@ function attachEvents() {
 
       const page = button.dataset.page;
 
-      if (page === 'add' && !editingDate) {
+      if (page === 'add' && !appState.editingDate) {
         resetRecordForm();
       }
 
@@ -824,12 +860,12 @@ function attachEvents() {
     };
 
 
-    // Validate entered values
-    if (!record.date) {
+    // FR19 - Strict date validation
+    if (!isValidDate(record.date)) {
 
       showMessage(
         'recordMessage',
-        'Please select a date.',
+        'Please enter a valid calendar date in YYYY-MM-DD format.',
         true
       );
 
@@ -837,6 +873,8 @@ function attachEvents() {
 
     }
 
+
+    // Validate entered numeric values
     if (
       !Number.isInteger(record.steps) ||
       record.steps < 0 ||
@@ -860,7 +898,7 @@ function attachEvents() {
     try {
 
       // Check whether the user is editing a record
-      if (editingDate) {
+      if (appState.editingDate) {
 
         await updateRecord(record);
 
@@ -882,7 +920,7 @@ function attachEvents() {
 
 
       // Reset editing information
-      editingDate = null;
+      appState.editingDate = null;
 
       $('recordFormTitle').textContent = 'Add health record';
 
@@ -1101,7 +1139,7 @@ function attachEvents() {
 
     button.addEventListener('click', async function() {
 
-      currentView = button.dataset.view;
+      appState.currentView = button.dataset.view;
 
 
       // Update active tab
@@ -1127,7 +1165,7 @@ function attachEvents() {
 
 
       // Change date input type
-      if (currentView === 'week') {
+      if (appState.currentView === 'week') {
 
         $('periodInput').type = 'week';
 
@@ -1145,7 +1183,7 @@ function attachEvents() {
       // Set current week or month
       const now = new Date();
 
-      if (currentView === 'week') {
+      if (appState.currentView === 'week') {
 
         $('periodInput').value = weekString(now);
 
@@ -1253,12 +1291,13 @@ async function startApp() {
   }
 
 }
+
+
 // Make database functions available in Browser Console
 window.viewDatabaseTables = viewDatabaseTables;
 window.viewHealthRecords = viewHealthRecords;
 window.viewAppSettings = viewAppSettings;
 
+
 // Run the application
 startApp();
-
-

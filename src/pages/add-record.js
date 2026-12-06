@@ -66,8 +66,7 @@ export function addRecordPage() {
                         <h2>Daily goals</h2>
                     </div>
 
-                    <span class="pill">FR10 · FR11</span>
-                </div>
+                 </div>
 
                 <!-- Goals form -->
                 <form id="goalsForm" class="form-grid">
