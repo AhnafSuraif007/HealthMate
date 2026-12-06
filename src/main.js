@@ -56,7 +56,7 @@ function $(id) {
 
 
 // ========================================
-// FR18 - CENTRALISED APPLICATION STATE
+// CENTRALISED APPLICATION STATE
 // ========================================
 
 const appState = {
@@ -88,7 +88,7 @@ function pad(value) {
 
 
 // ========================================
-// FR19 - STRICT CALENDAR DATE VALIDATION
+//  CALENDAR DATE VALIDATION
 // ========================================
 
 function isValidDate(value) {
