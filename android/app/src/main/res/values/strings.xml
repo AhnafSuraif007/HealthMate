@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Healthmate</string>
+    <string name="title_activity_main">Healthmate</string>
+    <string name="package_name">com.Healthmate.app</string>
+    <string name="custom_url_scheme">com.Healthmate.app</string>
+</resources>
