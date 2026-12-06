@@ -251,7 +251,7 @@ function renderApp() {
 
           <ion-title>
 
-            <strong>♥ HealthMate</strong>
+            <strong>HealthMate</strong>
 
             <p class="toolbar-subtitle">
               Your daily wellness tracker
@@ -451,7 +451,7 @@ async function refreshDaily() {
   // Check daily goals
   if (steps >= goals.daily_steps_goal) {
     $('stepsAchievement').textContent =
-      '🎉 Daily steps goal achieved!';
+      'Daily steps goal achieved!';
   } else {
     $('stepsAchievement').textContent =
       'Keep walking towards your goal!';
@@ -460,7 +460,7 @@ async function refreshDaily() {
 
   if (water >= goals.daily_water_goal) {
     $('waterAchievement').textContent =
-      '🎉 Daily water goal achieved!';
+      ' Daily water goal achieved!';
   } else {
     $('waterAchievement').textContent =
       'Keep drinking water towards your goal!';
