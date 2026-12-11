@@ -29,8 +29,7 @@ export function summariesPage() {
                         <h2>Health summaries</h2>
                     </div>
 
-                    <span class="pill">FR08 · FR09</span>
-
+                    
                 </div>
 
                 <!-- Weekly and monthly buttons -->
