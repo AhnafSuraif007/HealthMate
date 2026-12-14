@@ -260,7 +260,7 @@ function validateRecord(record) {
     throw new Error('Health record is required');
   }
 
-  // FR19 - Validate actual calendar date
+  // Validate actual calendar date
   if (!isValidDate(record.date)) {
     throw new Error(
       'Please provide a valid calendar date in YYYY-MM-DD format'
