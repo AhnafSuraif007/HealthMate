@@ -14,7 +14,8 @@ export function addRecordPage() {
             <!-- Health record form -->
             <ion-card class="panel">
 
-                <form id="recordForm" class="form-grid">
+                // <form id="recordForm" class="form-grid">
+                <form id="recordForm" class="form-grid" novalidate>
 
                     <!-- Record date -->
                     <ion-item lines="none" class="full">
