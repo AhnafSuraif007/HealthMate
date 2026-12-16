@@ -839,13 +839,10 @@ function attachEvents() {
 
   });
 
-
   // Save or update health record
   $('recordForm').addEventListener('submit', async function(event) {
-
+    
     event.preventDefault();
-
-
     // Get form values
     const record = {
 
@@ -858,9 +855,7 @@ function attachEvents() {
       water: Number($('waterInput').value)
 
     };
-
-
-    // FR19 - Strict date validation
+    // Strict date validation
     if (!isValidDate(record.date)) {
 
       showMessage(
@@ -872,8 +867,6 @@ function attachEvents() {
       return;
 
     }
-
-
     // Validate entered numeric values
     if (
       !Number.isInteger(record.steps) ||
@@ -883,7 +876,6 @@ function attachEvents() {
       !Number.isInteger(record.water) ||
       record.water < 0
     ) {
-
       showMessage(
         'recordMessage',
         'Please enter valid non-negative whole numbers.',
@@ -893,8 +885,6 @@ function attachEvents() {
       return;
 
     }
-
-
     try {
 
       // Check whether the user is editing a record
@@ -917,8 +907,6 @@ function attachEvents() {
         );
 
       }
-
-
       // Reset editing information
       appState.editingDate = null;
 
@@ -927,7 +915,6 @@ function attachEvents() {
       $('cancelEditBtn').hidden = true;
 
       $('recordDate').value = record.date;
-
 
       // Refresh application information
       await refreshDaily();
